@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tavola Periodica Interattiva - Atomic Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Background -->
+    <div class="particles-bg"></div>
+    
+    <div class="container-fluid">
+        <!-- Header Section -->
+        <div class="row">
+            <div class="col-12">
+                <div class="header-section">
+                    <div class="container">
+                        <h1 class="main-title">
+                            <i class="fas fa-atom"></i>
+                            Tavola Periodica Interattiva
+                        </h1>
+                        <p class="subtitle">Esplora tutti i 118 elementi con dati scientifici accurati</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="controls-panel">
+                        <!-- Search -->
+                        <div class="search-section">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" class="form-control search-input" id="searchInput" 
+                                       placeholder="Cerca elemento per nome, simbolo o numero atomico...">
+                                <button class="btn btn-outline-secondary" id="clearSearch">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filters -->
+                        <div class="filter-section">
+                            <h6>Filtra per categoria:</h6>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-filter="all">
+                                    <i class="fas fa-globe"></i> Tutti
+                                </button>
+                                <button class="filter-btn" data-filter="metal">
+                                    <i class="fas fa-cube"></i> Metalli
+                                </button>
+                                <button class="filter-btn" data-filter="metalloid">
+                                    <i class="fas fa-th"></i> Metalloidi
+                                </button>
+                                <button class="filter-btn" data-filter="nonmetal">
+                                    <i class="fas fa-circle"></i> Non metalli
+                                </button>
+                                <button class="filter-btn" data-filter="noble-gas">
+                                    <i class="fas fa-cloud"></i> Gas nobili
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mode Toggle -->
+                        <div class="mode-section">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="quizMode">
+                                <label class="form-check-label" for="quizMode">
+                                    <i class="fas fa-question-circle"></i> Modalità Quiz
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Periodic Table -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="table-container">
+                        <div class="periodic-table" id="periodicTable"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="legend-card">
+                        <h6><i class="fas fa-palette"></i> Legenda categorie</h6>
+                        <div class="legend-grid">
+                            <div class="legend-item">
+                                <div class="legend-color alkali-metal"></div>
+                                <span>Metalli alcalini</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color alkaline-earth-metal"></div>
+                                <span>Metalli alcalino-terrosi</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color transition-metal"></div>
+                                <span>Metalli di transizione</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color post-transition-metal"></div>
+                                <span>Metalli post-transizione</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color metalloid"></div>
+                                <span>Metalloidi</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color nonmetal"></div>
+                                <span>Non metalli</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color halogen"></div>
+                                <span>Alogeni</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color noble-gas"></div>
+                                <span>Gas nobili</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color lanthanide"></div>
+                                <span>Lantanidi</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color actinide"></div>
+                                <span>Attinidi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Element Details Modal -->
+    <div class="modal fade" id="elementModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content element-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="element-tooltip" id="tooltip">
+        <div class="tooltip-content" id="tooltipContent"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
